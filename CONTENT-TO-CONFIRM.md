@@ -7,6 +7,7 @@ Business facts, project stories and photos come from David's current website, dw
 | Point | What the new site says | Why it needs checking |
 | --- | --- | --- |
 | Years of experience | Over 30 years | The current home page says over 30; its town pages say 27 |
+| Landline | 01625 263060 | David's Yell page shows 01625 462236 |
 | Insurance | Public liability up to £1,000,000 | The current site gives the number with no £ sign |
 | Bowdon | Spelled "Bowdon" | The current site says "Bowden" |
 | Maintenance visits | Premium is "a visit every two months" | The current site says "bi-monthly", which can also mean twice a month |
@@ -35,6 +36,7 @@ Business facts, project stories and photos come from David's current website, dw
 
 ## Needed before launch
 
+- David's yes to using the photos and customer reviews.
 - David's check of the privacy page, which is new wording and not legal advice. He should add how long he keeps enquiries. If the site's host logs visitors' addresses, the page should say so.
 - The old terms page was not carried over. Decide whether David wants one.
 - Recent photos from David. The newest project here is from 2017.
