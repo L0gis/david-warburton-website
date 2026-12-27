@@ -25,4 +25,4 @@ To go back, point the domain at the WordPress folder again. Keep that folder for
 
 ## If the package is WordPress only
 
-Some IONOS WordPress packages may not allow a separate folder for other files. If there is no web space or SFTP option in the account, check with IONOS before starting.
+If IONOS runs WordPress as a "Managed Application", the domain has to be disconnected from it before it can point at a folder ([IONOS help](https://www.ionos.co.uk/help/domains/connecting-a-domain-to-your-webspace/connecting-a-domain-to-a-webspace-directory/)). Some WordPress packages may not allow a separate folder for other files. If there is no web space or SFTP option in the account, check with IONOS before starting.
