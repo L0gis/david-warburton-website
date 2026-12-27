@@ -10,6 +10,7 @@ Business facts, project stories and photos come from David's current website, dw
 | Insurance | Public liability up to £1,000,000 | The current site gives the number with no £ sign |
 | Bowdon | Spelled "Bowdon" | The current site says "Bowden" |
 | Maintenance visits | Premium is "a visit every two months" | The current site says "bi-monthly", which can also mean twice a month |
+| Postal address | The workshop at Church Farm, Marton | The current privacy page gives a different address, Unit 2, The Green, Macclesfield |
 | Project years | "Completed around" the year the project was posted | The current site gives posting dates, not completion dates |
 
 ## Wording written for this version
@@ -24,15 +25,17 @@ Business facts, project stories and photos come from David's current website, dw
 
 ## Choices to check
 
-- Furniture comes first among the services.
+- The site leads with homeowners and furniture, with one page for commercial work.
+- Lewis makes the updates, so there is no editing screen.
 - The church doors lead the home page. The "after" photo was straightened to line up with the "before" photo; its colours were not changed.
 - 16 of the 33 projects on the current site are included. The others had weaker or no before-and-after pairs, or were items for sale.
 - The five reviews are from David's Yell page, dated May to November 2026. Three are shortened by leaving out whole sentences. The short "about" line under each is ours.
 - Left out: items for sale with 2015 prices, separate pages for each town, the "factor of 12" sun protection claim, useful links, and the old logo.
-- There is no contact form yet, because a form needs a hosting choice first.
+- The enquiry form opens a ready-written email in the visitor's own email app. Once a host or form service is chosen, setting `formEndpoint` in `src/data/site.ts` makes it send directly and adds photo upload.
 
 ## Needed before launch
 
-- A privacy page. The current site has privacy, cookie and terms pages, which describe the old site. This version sets no cookies and collects no data itself.
+- David's check of the privacy page, which is new wording and not legal advice. He should add how long he keeps enquiries. If the site's host logs visitors' addresses, the page should say so.
+- The old terms page was not carried over. Decide whether David wants one.
 - Recent photos from David. The newest project here is from 2017.
 - Set `live: true` in `src/data/site.ts`. Until then each page shows a draft notice and asks search engines not to list it.

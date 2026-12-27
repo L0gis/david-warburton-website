@@ -9,7 +9,7 @@ import { site } from '../data/site';
 interface Props { slug: string }
 const s = services.find((x) => x.slug === Astro.props.slug)!;
 const path = servicePath(s);
-const related = (await getCollection('projects', (p) => p.data.group === s.group))
+const related = (await getCollection('projects', (p) => s.projects ? s.projects.includes(p.id) : p.data.group === s.group))
   .sort((a, b) => a.data.order - b.data.order).slice(0, 4);
 const schema = [{
   '@type': 'Service', name: s.title, description: s.lead, url: new URL(path, site.url).href,
@@ -30,7 +30,7 @@ const schema = [{
   </section>
   {related.length > 0 && (
     <section class="band linen">
-      <h2>{s.name} David has restored</h2>
+      <h2>{s.projects ? 'Past work' : `${s.name} David has restored`}</h2>
       <div class="pairs">{related.map((p) => <Pair project={p} />)}</div>
     </section>
   )}

@@ -15,6 +15,11 @@ export const site = {
     'David Warburton is a French polisher based near Macclesfield, Cheshire, with over 30 years’ experience. He restores and refinishes wooden furniture, floors, staircases, doors and windows, at customers’ homes and at his workshop in Marton.',
   phone: '01625 263060',
   mobile: '07717 848678',
+  /** Where the contact form sends enquiries, set once the host or form service
+   *  is chosen. It must accept a multipart POST and answer 2xx on success.
+   *  While null, the form opens the visitor's own email app instead, and the
+   *  photo field is hidden because an email link cannot carry files. */
+  formEndpoint: null as string | null,
   email: 'david@dwpolishers.co.uk',
   address: {
     street: 'The Workshop, Unit 4, Church Farm, Marton',

@@ -49,4 +49,6 @@ export const redirects: Record<string, string> = {
   '/french-polishing-in-prestbury/': '/contact-us/#area',
   '/french-polishing-in-sandbach/': '/contact-us/#area',
   '/useful-links/': '/',
+  '/cookie-policy/': '/privacy-statement/',
+  '/website-terms-and-conditions/': '/',
 };

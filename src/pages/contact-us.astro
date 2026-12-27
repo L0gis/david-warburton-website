@@ -1,5 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
 import { site, tel } from '../data/site';
 const a = site.address;
 const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Church Farm, Marton, ${a.locality}, ${a.postcode}`);
@@ -19,7 +20,8 @@ const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompon
       </dl>
     </div>
   </section>
-  <section class="band linen" id="area">
+  <EnquiryForm />
+  <section class="band" id="area">
     <div class="two">
       <h2>Area covered</h2>
       <div><p class="lead">David works across Cheshire and nearby towns, and further afield when a job needs it.</p>

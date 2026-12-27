@@ -3,7 +3,7 @@ export type Group = 'furniture' | 'floors' | 'staircases' | 'doors';
 /** `slug` keeps the page addresses of the current site, so existing links and
  *  search results carry on working. */
 export const services: {
-  slug: string; group?: Group; name: string; short: string; title: string; lead: string;
+  slug: string; group?: Group; /** Projects to show, by file name, instead of the group. */ projects?: string[]; name: string; short: string; title: string; lead: string;
   body: { heading: string; text: string[]; list?: string[] }[];
 }[] = [
   {
@@ -87,6 +87,29 @@ export const services: {
       {
         heading: 'Keeping it that way',
         text: ['David recommends a maintenance coat on exterior wood every few years.'],
+      },
+    ],
+  },
+  {
+    slug: 'commercial',
+    projects: ['church-doors', 'listed-building-doors', 'parish-noticeboards'],
+    name: 'Commercial work',
+    short: 'Pub bars, boardroom tables, panelled rooms and entrance doors.',
+    title: 'French polishing for businesses and public buildings',
+    lead: 'David takes on larger pieces for pubs, offices, churches and councils, on site or at his workshop.',
+    body: [
+      {
+        heading: 'What he works on',
+        text: [],
+        list: ['Pub bars', 'Boardroom tables', 'Panelled rooms', 'Entrance doors and window frames', 'Skirting, architraves and balustrades'],
+      },
+      {
+        heading: 'Working on your site',
+        text: ['David works alongside other trades and professionals. David Warburton Limited is fully insured, with public liability cover up to £1,000,000, and its health and safety policy is available on request.'],
+      },
+      {
+        heading: 'Keeping it looking right',
+        text: ['Maintenance visits can be arranged once a year, twice a year or every two months, for premises with a lot of visitors.'],
       },
     ],
   },
