@@ -17,7 +17,39 @@ const common = { widths: [420, 710], sizes: '(min-width: 900px) 46vw, 100vw', qu
 <script>
   const input = document.querySelector<HTMLInputElement>('#compare')!;
   const frame = input.parentElement!;
-  const set = () => frame.style.setProperty('--x', input.value + '%');
-  input.addEventListener('input', set);
-  set();
+  const show = (percent: number) => {
+    input.value = String(Math.min(100, Math.max(0, percent)));
+    frame.style.setProperty('--x', input.value + '%');
+  };
+  // On iPhones a range input only moves when dragged by its own small thumb,
+  // which is invisible here. So dragging is handled on the whole picture, and
+  // the input is kept for the keyboard and screen readers.
+  const follow = (event: PointerEvent) => {
+    const box = frame.getBoundingClientRect();
+    show(((event.clientX - box.left) / box.width) * 100);
+  };
+  let start: PointerEvent | null = null;
+  let dragging = false;
+  frame.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    frame.setPointerCapture(event.pointerId);
+    start = event;
+    dragging = false;
+  });
+  frame.addEventListener('pointermove', (event) => {
+    if (!start || event.pointerId !== start.pointerId) return;
+    // A swipe up or down scrolls the page, so wait for a sideways move.
+    const x = Math.abs(event.clientX - start.clientX);
+    const y = Math.abs(event.clientY - start.clientY);
+    dragging ||= x > 3 && x > y;
+    if (dragging) follow(event);
+  });
+  for (const end of ['pointerup', 'pointercancel'] as const) {
+    frame.addEventListener(end, () => { start = null; });
+  }
+  // A tap moves the slider too.
+  frame.addEventListener('click', (event) => {
+    if (event.detail) follow(event as PointerEvent);
+  });
+  input.addEventListener('input', () => show(input.valueAsNumber));
 </script>
