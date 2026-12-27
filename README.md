@@ -26,6 +26,10 @@ Each fact is stored once. The pages, the structured data for search engines and 
 
 Projects are sorted by `order`, lowest first. Photos are resized automatically.
 
+## Putting it on IONOS
+
+See [IONOS.md](IONOS.md). `npm run build` also writes `.htaccess`, with the redirects from `src/data/redirects.ts`. The enquiry form is handled by `public/enquiry.php`, which needs PHP 8.1 or newer.
+
 ## Before launch
 
 See [CONTENT-TO-CONFIRM.md](CONTENT-TO-CONFIRM.md).

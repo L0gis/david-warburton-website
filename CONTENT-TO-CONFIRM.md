@@ -32,12 +32,12 @@ Business facts, project stories and photos come from David's current website, dw
 - 16 of the 33 projects on the current site are included. The others had weaker or no before-and-after pairs, or were items for sale.
 - The five reviews are from David's Yell page, dated May to November 2026. Three are shortened by leaving out whole sentences. The short "about" line under each is ours.
 - Left out: items for sale with 2015 prices, separate pages for each town, the "factor of 12" sun protection claim, useful links, and the old logo.
-- The enquiry form opens a ready-written email in the visitor's own email app. Once a host or form service is chosen, setting `formEndpoint` in `src/data/site.ts` makes it send directly and adds photo upload.
+- The enquiry form emails David directly from the IONOS web space, with up to 5 photos. It sends to and from david@dwpolishers.co.uk.
 
 ## Needed before launch
 
 - David's yes to using the photos and customer reviews.
-- David's check of the privacy page, which is new wording and not legal advice. He should add how long he keeps enquiries. If the site's host logs visitors' addresses, the page should say so.
+- David's check of the privacy page, which is new wording and not legal advice. He should add how long he keeps enquiries. If IONOS keeps visitor logs for his package, the page should say so.
 - The old terms page was not carried over. Decide whether David wants one.
 - Recent photos from David. The newest project here is from 2017.
 - Set `live: true` in `src/data/site.ts`. Until then each page shows a draft notice and asks search engines not to list it.

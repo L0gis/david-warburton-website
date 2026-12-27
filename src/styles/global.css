@@ -129,3 +129,4 @@ button.btn:hover { background: var(--mahogany-2); }
 button:disabled { opacity: .6; cursor: default; }
 form [role='status'] { margin: 14px 0 0; }
 .small { font-size: .95rem; margin: 6px 0 0; }
+.trap { position: absolute; left: -9999px; }
