@@ -5,7 +5,7 @@ import Call from '../components/Call.astro';
 import { reviews } from '../data/reviews';
 import { site } from '../data/site';
 ---
-<Page title="Customer reviews | David Warburton Ltd" description="Reviews from customers of David Warburton Ltd, French polishers in Macclesfield, Cheshire." trail={[['Reviews', '/reviews/']]}>
+<Page title="Customer reviews | David Warburton Limited" description="Reviews from customers of David Warburton Limited, French polishers in Macclesfield, Cheshire." trail={[['Reviews', '/reviews/']]}>
   <section class="band">
     <div class="intro"><h1>Customer reviews</h1><p class="lead">These reviews were left on Yell in 2026, and some have been shortened. The full reviews, and many others, are on <a href={site.yell}>our Yell page</a>.</p></div>
     <div class="reviews">{reviews.map((r) => <Review review={r} />)}</div>

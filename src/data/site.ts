@@ -8,11 +8,11 @@ export const site = {
    *  not to list it. Set to true for launch. */
   live: false,
   url: 'https://www.dwpolishers.co.uk',
-  name: 'David Warburton Ltd',
+  name: 'David Warburton Limited',
   legalName: 'David Warburton Limited',
   companyNumber: '09400116',
   summary:
-    'David Warburton Ltd is a French polishing and wood restoration company in Marton, near Macclesfield, Cheshire. David Warburton has over 30 years’ experience. The company restores furniture, floors, staircases, doors and windows, both at its workshop and on site.',
+    'David Warburton Limited is a French polishing and wood restoration company in Marton, near Macclesfield, Cheshire. David Warburton has over 30 years’ experience. The company restores furniture, floors, staircases, doors and windows, both at its workshop and on site.',
   phone: '01625 263060',
   mobile: '07717 848678',
   email: 'david@dwpolishers.co.uk',

@@ -6,7 +6,7 @@ import Call from '../../components/Call.astro';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const groups = [['furniture', 'Furniture'], ['floors', 'Floors'], ['staircases', 'Staircases'], ['doors', 'Exterior woodwork']];
 ---
-<Page title="Before and after projects | David Warburton Ltd" description="Before and after photos of furniture, floors, staircases and doors restored by French polisher David Warburton in Cheshire." trail={[['Projects', '/projects/']]}>
+<Page title="Before and after projects | David Warburton Limited" description="Before and after photos of furniture, floors, staircases and doors restored by French polisher David Warburton in Cheshire." trail={[['Projects', '/projects/']]}>
   <section class="band">
     <div class="intro"><h1>Our work</h1><p class="lead">Before and after photographs of furniture, floors, staircases and exterior woodwork that we have restored.</p></div>
     {groups.map(([id, name]) => (

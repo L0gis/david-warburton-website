@@ -49,7 +49,7 @@ const a = site.address;
     <a class="skip" href="#main">Skip to content</a>
     {!site.live && <div class="draft">Draft for review. Not the live site.</div>}
     <header class="top">
-      <a class="brand" href="/">David Warburton <span>French polishing and restoration</span></a>
+      <a class="brand" href="/">{site.legalName} <span>French polishing and restoration</span></a>
       <nav aria-label="Main">
         {nav.map(([name, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
       </nav>
