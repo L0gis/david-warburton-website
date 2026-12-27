@@ -6,7 +6,7 @@ import Pair from '../components/Pair.astro';
 import Review from '../components/Review.astro';
 import Call from '../components/Call.astro';
 import { site, tel } from '../data/site';
-import ServiceTiles from '../components/ServiceTiles.astro';
+import Services from '../components/Services.astro';
 import { reviews } from '../data/reviews';
 const pick = ['gentlemans-dressing-table', 'priory-drawers', 'staircase-and-floors', 'garden-furniture'];
 const all = await getCollection('projects');
@@ -28,7 +28,7 @@ const projects = pick.map((id) => all.find((p) => p.id === id)!);
 
   <section class="band">
     <div class="intro"><h2>Our services</h2><p class="lead">We restore and refinish antique, modern and newly made pieces, for homes and businesses.</p></div>
-    <ServiceTiles />
+    <Services />
   </section>
 
   <section class="band linen">
