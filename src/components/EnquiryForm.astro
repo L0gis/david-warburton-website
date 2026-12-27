@@ -8,37 +8,37 @@ const endpoint = formEndpoint;
     <div>
       <h2>Send an enquiry</h2>
       {endpoint
-        ? <p>Photos help David see what needs doing.</p>
-        : <p>This opens a ready-written email in your own email app. Attach a few photos there, then send it.</p>}
+        ? <p>Please include photographs if you can. We will use the details you give to reply to your enquiry.</p>
+        : <p>The form will open an email with your details filled in. You can attach photographs before sending it.</p>}
     </div>
     <form id="enquiry-form" action={endpoint ?? undefined} method="post" enctype="multipart/form-data" data-email={site.email}>
       <label for="f-name">Your name</label>
       <input id="f-name" name="name" autocomplete="name" required />
       {endpoint && (
         <>
-          <label for="f-reply">Phone or email, so David can reply</label>
+          <label for="f-reply">Phone number or email address</label>
           <input id="f-reply" name="reply" required />
         </>
       )}
       <label for="f-town">Town or postcode</label>
       <input id="f-town" name="town" autocomplete="postal-code" />
-      <label for="f-job">What is it for?</label>
+      <label for="f-job">Type of work</label>
       <select id="f-job" name="job">
         {services.map((s) => <option>{s.name}</option>)}
-        <option>Something else</option>
+        <option>Other</option>
       </select>
-      <label for="f-msg">What needs doing?</label>
+      <label for="f-msg">Details of the work</label>
       <textarea id="f-msg" name="message" rows="5" required></textarea>
       {endpoint && (
         <>
-          <label for="f-photos">Photos (optional, up to 5)</label>
+          <label for="f-photos">Photographs (optional, up to 5)</label>
           <input id="f-photos" name="photos" type="file" accept="image/*" multiple />
           <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
         </>
       )}
-      <button class="btn" type="submit">{endpoint ? 'Send enquiry' : 'Write the email'}</button>
+      <button class="btn" type="submit">{endpoint ? 'Send enquiry' : 'Continue to email'}</button>
       <p role="status" id="f-status"></p>
-      <p class="small">See <a href="/privacy-statement/">how your details are used</a>.</p>
+      <p class="small">Read our <a href="/privacy-statement/">privacy statement</a>.</p>
     </form>
   </div>
 </section>
@@ -95,7 +95,7 @@ const endpoint = formEndpoint;
       const response = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
-      status.textContent = 'Thank you. Your enquiry has been sent to David.';
+      status.textContent = 'Thank you. Your enquiry has been sent.';
     } catch {
       status.textContent = `Your enquiry was not sent. Please call, or write to ${email}.`;
     }

@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import { services, servicePath } from '../data/services';
 export const GET = async () => {
   const paths = [
-    '/', '/services/', ...services.map(servicePath), '/projects/',
+    '/', '/about/', '/services/', ...services.map(servicePath), '/projects/',
     ...(await getCollection('projects')).map((p) => `/projects/${p.id}/`),
     '/reviews/', '/questions/', '/contact-us/', '/privacy-statement/',
   ];

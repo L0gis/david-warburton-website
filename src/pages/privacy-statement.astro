@@ -3,21 +3,21 @@ import Page from '../layouts/Page.astro';
 import { site, formEndpoint } from '../data/site';
 const a = site.address;
 ---
-<Page title="Privacy | David Warburton French Polishing" description={`How ${site.legalName} uses the details you send when you get in touch.`} trail={[['Privacy', '/privacy-statement/']]}>
+<Page title="Privacy | David Warburton Ltd" description={`How ${site.legalName} uses the details you send when you get in touch.`} trail={[['Privacy', '/privacy-statement/']]}>
   <section class="band">
-    <div class="intro"><h1>Privacy</h1><p class="lead">{site.legalName} uses the details you send to answer your enquiry and to carry out work you ask for.</p></div>
+    <div class="intro"><h1>Privacy statement</h1><p class="lead">{site.legalName} uses the information you provide to respond to your enquiry and to carry out any work you ask us to do.</p></div>
     <div class="parts">
       <section class="two"><h2>What this website collects</h2>
-        <div><p>This website sets no cookies and does not track you.</p>
+        <div><p>This website does not use cookies or visitor tracking.</p>
         {formEndpoint
-          ? <p>The enquiry form emails what you type, and any photos you add, to David. The website keeps no copy. Location details are normally removed from photos before they are sent.</p>
-          : <p>The enquiry form writes an email in your own email app. Nothing reaches David until you send it.</p>}
-        <p>Links to Yell, Facebook, Instagram and Google Maps take you to sites with their own privacy policies.</p></div></section>
+          ? <p>The enquiry form emails the details you enter, and any photographs you attach, to David. The website keeps no copy. Location details are normally removed from photographs before they are sent.</p>
+          : <p>The enquiry form opens an email in your own email application. We receive nothing until you send it.</p>}
+        <p>Our links to Yell, Facebook, Instagram and Google Maps lead to other companies’ websites, which have their own privacy policies.</p></div></section>
       <section class="two"><h2>When you get in touch</h2>
-        <div><p>If you call or write, David will have the details you give him, such as your name, phone number, address and photos of the work.</p>
-        <p>They may be passed on where the law requires it.</p></div></section>
+        <div><p>If you contact us, we will hold the details you give us, such as your name, telephone number, address and photographs of the work.</p>
+        <p>We may disclose this information where we are required to by law.</p></div></section>
       <section class="two"><h2>Your rights</h2>
-        <div><p>You can ask to see, correct or delete the details held about you. If you are unhappy with how they are handled, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p></div></section>
+        <div><p>You can ask to see, correct or delete the information we hold about you. If you are not satisfied with how we handle it, you can complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.</p></div></section>
       <section class="two"><h2>Contact</h2>
         <div><p>Email <a href={`mailto:${site.email}`}>{site.email}</a> or write to {site.legalName}, {a.street}, {a.locality}, {a.region} {a.postcode}.</p></div></section>
     </div>

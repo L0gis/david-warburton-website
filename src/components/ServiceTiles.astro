@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { services, servicePath } from '../data/services';
+/** Which project's photos stand for each service. */
+const photos: Record<string, string> = {
+  'wooden-furniture-macclesfield': 'walnut-occasional-table',
+  'wooden-flooring-macclesfield': 'mahogany-boards',
+  'wooden-staircases-macclesfield': 'staircase-and-floors',
+  'wooden-doors-and-windows-macclesfield': 'church-doors',
+  commercial: 'listed-building-doors',
+  maintenance: 'garden-furniture',
+};
+const all = await getCollection('projects');
+const tiles = services.map((s) => ({ ...s, photo: all.find((p) => p.id === photos[s.slug])!.data }));
+const img = { widths: [360, 640, 960], sizes: '(min-width: 900px) 620px, 100vw', alt: '' };
+---
+<ul class="tiles">
+  {tiles.map((s) => (
+    <li class={`tile ${s.slug.split('-')[1] ?? s.slug}`}>
+      <a href={servicePath(s)}>
+        <Image src={s.photo.after} {...img} />
+        <Image src={s.photo.before} class="was" {...img} />
+        <span class="state" aria-hidden="true"><span>Before</span><span>After</span></span>
+        <div class="label">
+          <h3>{s.name}</h3>
+          <p>{s.short}</p>
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<script>
+  // Each tile starts on its "before" photo and wipes to "after" once it is
+  // well in view. Without JavaScript, or with reduced motion, it shows "after".
+  const tiles = document.querySelectorAll('.tile');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('done');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: 0.6 });
+    tiles.forEach((tile) => {
+      tile.classList.add('wait');
+      observer.observe(tile);
+    });
+  }
+</script>

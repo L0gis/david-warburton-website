@@ -5,12 +5,12 @@ import { site, tel } from '../data/site';
 const a = site.address;
 const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Church Farm, Marton, ${a.locality}, ${a.postcode}`);
 ---
-<Page title="Contact David Warburton | French polisher, Macclesfield" description={`Call David Warburton on ${site.mobile} or ${site.phone}, or email ${site.email}. Workshop at Church Farm, Marton, Macclesfield ${a.postcode}.`} trail={[['Contact', '/contact-us/']]}>
+<Page title="Contact David Warburton Ltd | French polishers, Macclesfield" description={`Call David Warburton Ltd on ${site.mobile} or ${site.phone}, or email ${site.email}. Workshop at Church Farm, Marton, Macclesfield ${a.postcode}.`} trail={[['Contact', '/contact-us/']]}>
   <section class="band">
     <div class="two">
       <div>
-        <h1>Contact David</h1>
-        <p class="lead">Calling is quickest. If you email, say what the piece or room is, what is wrong with it and where you are, and attach a few photos.</p>
+        <h1>Contact us</h1>
+        <p class="lead">Call David to discuss your project, or send an enquiry using the form below. Photographs of the piece or area are helpful.</p>
       </div>
       <dl class="facts">
         <div><dt>Mobile</dt><dd><a href={tel(site.mobile)}>{site.mobile}</a></dd></div>
@@ -24,7 +24,7 @@ const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURICompon
   <section class="band" id="area">
     <div class="two">
       <h2>Area covered</h2>
-      <div><p class="lead">David works across Cheshire and nearby towns, and further afield when a job needs it.</p>
+      <div><p class="lead">We work throughout Cheshire and the surrounding area, and further afield for some projects.</p>
       <ul class="towns">{site.areas.map((t) => <li>{t}</li>)}</ul></div>
     </div>
   </section>

@@ -3,13 +3,13 @@ title: "Church doors"
 group: doors
 year: 2017
 order: 10
-summary: "Church doors over 100 years old, taken back to bare pine"
+summary: "Exterior doors more than 100 years old, stripped and refinished"
 before: ./photos/church-doors-before.jpg
 beforeAlt: "Arched double doors with dark, peeling varnish and bare patches near the ground"
 after: ./photos/church-doors-after.jpg
 afterAlt: "The same arched doors in clean golden pine"
 ---
 
-These doors carried layer upon layer of old varnish and lacquer. David stripped them to the bare wood, sanded each one and applied three coats of a hard-wearing exterior oil, Osmo 420, which protects against sun, weather and algae.
+These doors are more than 100 years old and had been coated many times with different varnishes and lacquers. David stripped them back to bare wood and sanded each door.
 
-The doors are back to their natural pine colour.
+They were finished with three coats of Osmo 420, an exterior oil that protects the wood from UV light, weather and algae. The natural colour of the pine can now be seen again.

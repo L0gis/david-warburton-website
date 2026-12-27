@@ -1,16 +1,16 @@
 ---
 import { site, tel } from '../data/site';
 interface Props { heading?: string }
-const { heading = 'Tell David what needs doing' } = Astro.props;
+const { heading = 'Discuss your project' } = Astro.props;
 ---
 <section class="band dark call">
   <div class="two">
     <h2>{heading}</h2>
     <div>
-      <p class="lead">Call for advice on colours, techniques and finishes, or email a description and a few photos.</p>
+      <p class="lead">Call David for advice, or send us a description of the work with a few photographs.</p>
       <p class="actions">
         <a class="btn" href={tel(site.mobile)}>Call {site.mobile}</a>
-        <a class="btn quiet" href={`mailto:${site.email}`}>Email David</a>
+        <a class="btn quiet" href="/contact-us/#enquiry">Send an enquiry</a>
       </p>
     </div>
   </div>

@@ -4,15 +4,20 @@ import Call from '../components/Call.astro';
 import { questions } from '../data/questions';
 const schema = [{
   '@type': 'FAQPage',
-  mainEntity: questions.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  mainEntity: questions.flatMap((g) => g.items).map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 }];
 ---
-<Page title="Common questions | David Warburton French Polishing" description="Straight answers about French polishing, water marks, colour changes, dust, areas covered and insurance from David Warburton in Macclesfield." trail={[['Questions', '/questions/']]} {schema}>
+<Page title="Frequently asked questions | David Warburton Ltd" description="Answers to common questions about French polishing, furniture repairs, colour changes, floor sanding, costs and the areas we cover in Cheshire." trail={[['Questions', '/questions/']]} {schema}>
   <section class="band">
-    <h1>Common questions</h1>
-    <div class="parts">
-      {questions.map(({ q, a }) => <section class="two"><h2>{q}</h2><p>{a}</p></section>)}
-    </div>
+    <h1>Frequently asked questions</h1>
+    {questions.map((group) => (
+      <section class="group">
+        <h2>{group.heading}</h2>
+        <div class="parts">
+          {group.items.map(({ q, a }) => <section class="two"><h3>{q}</h3><p>{a}</p></section>)}
+        </div>
+      </section>
+    ))}
   </section>
-  <Call heading="Something else to ask?" />
+  <Call />
 </Page>

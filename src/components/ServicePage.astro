@@ -16,7 +16,7 @@ const schema = [{
   provider: { '@id': businessId }, areaServed: { '@type': 'Place', name: 'Cheshire' },
 }];
 ---
-<Page title={`${s.title} in Macclesfield | David Warburton`} description={s.lead} trail={[['Services', '/services/'], [s.name, path]]} {schema}>
+<Page title={`${s.title} in Macclesfield | David Warburton Ltd`} description={s.lead} trail={[['Services', '/services/'], [s.name, path]]} {schema}>
   <section class="band">
     <div class="intro"><h1>{s.title}</h1><p class="lead">{s.lead}</p></div>
     <div class="parts">
@@ -30,7 +30,7 @@ const schema = [{
   </section>
   {related.length > 0 && (
     <section class="band linen">
-      <h2>{s.projects ? 'Past work' : `${s.name} David has restored`}</h2>
+      <h2>{s.projects ? 'Commercial projects' : `${s.name} projects`}</h2>
       <div class="pairs">{related.map((p) => <Pair project={p} />)}</div>
     </section>
   )}

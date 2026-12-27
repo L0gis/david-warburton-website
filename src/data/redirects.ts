@@ -4,7 +4,7 @@ export const redirects: Record<string, string> = {
   '/2015/03/pine-dining-table/': '/projects/',
   '/2015/03/shed-door/': '/projects/',
   '/2015/03/small-chair/': '/projects/',
-  '/2015/03/walnut-occasional-table/': '/projects/',
+  '/2015/03/walnut-occasional-table/': '/projects/walnut-occasional-table/',
   '/2015/04/teak-dining-table/': '/projects/',
   '/2015/05/oak-carver-chairs/': '/projects/oak-carver-chairs/',
   '/2015/05/sideboard-2/': '/projects/',

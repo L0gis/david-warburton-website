@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Call from '../components/Call.astro';
+import { site, tel } from '../data/site';
+import { businessId, personId } from '../data/schema';
+const a = site.address;
+const project = (await getCollection('projects')).find((p) => p.id === 'gentlemans-dressing-table')!;
+const schema = [{ '@type': 'AboutPage', name: `About ${site.name}`, url: new URL('/about/', site.url).href, about: { '@id': businessId }, mentions: { '@id': personId } }];
+---
+<Page title="About David Warburton Ltd | French polishers, Macclesfield" description={site.summary} trail={[['About', '/about/']]} {schema}>
+  <section class="band">
+    <div class="intro"><h1>About David Warburton Ltd</h1><p class="lead">{site.summary}</p></div>
+    <div class="two">
+      <figure class="portrait">
+        <Image src={project.data.after} alt={project.data.afterAlt} widths={[420, 720]} sizes="(min-width: 800px) 40vw, 90vw" />
+        <figcaption>Antique mahogany <a href={`/projects/${project.id}/`}>dressing table</a>, after restoration</figcaption>
+      </figure>
+      <div>
+        <p>We use traditional French polishing alongside modern lacquers, oils and pigmented finishes. The right choice depends on the piece, its condition and how it is used, so we discuss the options with you before any work begins.</p>
+        <p>Furniture is usually restored at our workshop. Floors, staircases and fitted woodwork are completed on site. Our customers include homeowners, businesses, churches and parish councils.</p>
+        <dl class="facts">
+          <div><dt>Company</dt><dd>{site.legalName}, registered in England and Wales, number {site.companyNumber}</dd></div>
+          <div><dt>Experience</dt><dd>Over 30 years</dd></div>
+          <div><dt>Workshop</dt><dd>{a.street}, {a.locality}, {a.region} <span class="nowrap">{a.postcode}</span></dd></div>
+          <div><dt>Area covered</dt><dd>Macclesfield, Cheshire and the surrounding area</dd></div>
+          <div><dt>Insurance</dt><dd>Public liability cover up to £1,000,000</dd></div>
+          <div><dt>Telephone</dt><dd><a href={tel(site.mobile)}>{site.mobile}</a> or <a href={tel(site.phone)}>{site.phone}</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <Call />
+</Page>
