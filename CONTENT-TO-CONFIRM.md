@@ -7,7 +7,7 @@ Business facts, project stories and photos come from David's current website, dw
 | Point | What the new site says | Why it needs checking |
 | --- | --- | --- |
 | Years of experience | Over 30 years | The current home page says over 30; its town pages say 27 |
-| Landline | 01625 462236, from Yell, chosen by Lewis | David's current site shows 01625 263060. Yell sometimes gives listings a call-forwarding number, so ring it once before launch |
+| Landline | 01625 263060, from David's current site, chosen by Lewis | David's Yell page shows 01625 462236, which may be a Yell forwarding number |
 | Insurance | Public liability up to £1,000,000 | The current site gives the number with no £ sign |
 | Bowdon | Spelled "Bowdon" | The current site says "Bowden" |
 | Maintenance visits | Premium is "a visit every two months" | The current site says "bi-monthly", which can also mean twice a month |
