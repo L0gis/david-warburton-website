@@ -7,7 +7,7 @@ Business facts, project stories and photos come from David's current website, dw
 | Point | What the new site says | Why it needs checking |
 | --- | --- | --- |
 | Years of experience | Over 30 years | The current home page says over 30; its town pages say 27 |
-| Landline | 01625 263060 | David's Yell page shows 01625 462236 |
+| Landline | 01625 462236, from Yell, chosen by Lewis | David's current site shows 01625 263060. Yell sometimes gives listings a call-forwarding number, so ring it once before launch |
 | Insurance | Public liability up to £1,000,000 | The current site gives the number with no £ sign |
 | Bowdon | Spelled "Bowdon" | The current site says "Bowden" |
 | Maintenance visits | Premium is "a visit every two months" | The current site says "bi-monthly", which can also mean twice a month |
@@ -20,7 +20,7 @@ Business facts, project stories and photos come from David's current website, dw
 - "Yes, in most cases" for removing water marks, heat marks and scratches.
 - The answer on cost says David talks a job through before giving a price. No prices are shown.
 - "Calling is quickest" on the contact page, and asking people to email photos.
-- The mobile is the main number, and 01625 263060 is labelled "Workshop phone".
+- The mobile is the main number, and the landline is labelled "Workshop phone".
 - "If the finish is tired but sound, a clean and revive may be enough" on the staircase page.
 - The business is shown as "David Warburton French Polishing". The registered name, David Warburton Limited, is in the footer.
 
