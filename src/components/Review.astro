@@ -1,8 +1,11 @@
 ---
-interface Props { review: { about: string; by: string; text: string[] } }
+import type { Review } from '../data/reviews';
+import { site } from '../data/site';
+interface Props { review: Review }
 const { review } = Astro.props;
+const date = new Date(review.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <figure class="review">
-  <blockquote>{review.text.map((t) => <p>{t}</p>)}</blockquote>
-  <figcaption><strong>{review.by}</strong><br />{review.about}</figcaption>
+  <blockquote cite={site.yell}><p>{review.text}</p></blockquote>
+  <figcaption><strong>{review.by}</strong>, <time datetime={review.date}>{date}</time>, <a href={site.yell}>on Yell</a><br />{review.about}</figcaption>
 </figure>

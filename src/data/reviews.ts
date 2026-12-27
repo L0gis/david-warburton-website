@@ -1,50 +1,37 @@
-/** Word for word from https://www.dwpolishers.co.uk/reviews/.
- *  A shortened review drops whole sentences only; nothing is reworded.
+/** Word for word from David's Yell page (`site.yell`), newest checked
+ *  27 December 2026. Shortened reviews drop whole sentences only, and "…"
+ *  marks a gap. Do not correct or reword them.
  *  The first one also appears on the home page. */
-export const reviews: { title: string; about: string; by: string; text: string[] }[] = [
+export type Review = { about: string; by: string; date: string; text: string };
+export const reviews: Review[] = [
   {
-    title: 'Fabulous job',
-    about: 'Walnut dining table, sideboard and chairs',
-    by: 'Mike and Janice',
-    text: [
-      'Once the furniture was stripped of the old varnish he invited us to his workshop to see the result before any other varnish was applied. What a transformation! The grain on the walnut is now clearly visible and it looks like a different suite. Absolutely beautiful.',
-      'David is a true craftsman, obviously loves his work and we cannot recommend him highly enough. We’ve now asked him to do more work for us and would now never use anyone else.',
-    ],
+    about: 'Oak hallway floor',
+    by: 'MikeS-5783',
+    date: '2026-10-07',
+    text: 'What a difference he has made - it just looks like a totally new floor. Absolutely delighted with the work and the final result. Couldn\'t recommend him enough.',
   },
   {
-    title: 'Satisfaction',
-    about: 'Tables, parquet floor and wall unit',
-    by: 'Ann and Steve',
-    text: [
-      'We have used David on three occasions now, who has demonstrated that traditional skills coupled with devotion and pride in one’s work is not lost.',
-      'All this craftsmanship came with excellent customer service, professional care and value for money. What a pleasure to do business with such an authentic company. We would unreservedly recommend him.',
-    ],
+    about: 'Walnut veneer dining table',
+    by: 'LizzyW-19',
+    date: '2026-07-24',
+    text: 'David took it away and within days it was returned in perfect condition looking as new as it was 20 years ago. A superb job by David who is a lovely guy and we would highly recommend.',
   },
   {
-    title: 'Hardwood Floor Repair',
-    about: 'Scratched hardwood floor',
-    by: 'TriciaJ-1',
-    text: [
-      'He explained options very clearly and sympathetically, suggesting the cheapest option of trying to disguise the scratches, rather than a bigger, more expensive sanding and refinishing job.',
-      'The scratches are not noticeable at all! He is a true craftsman who takes pride in his work, his prices are very reasonable and he’s a really friendly, reliable guy to deal with.',
-    ],
+    about: 'Two chairs stained darker',
+    by: 'JudithChild-541',
+    date: '2026-11-12',
+    text: 'What a superb job David has done. … Thanks David, won\'t hesitate to use you again.',
   },
   {
-    title: 'Highly Recommended',
-    about: 'Hardwood hall floor',
-    by: 'DavidT-917',
-    text: [
-      'From the initial contact, David delivered exactly what he promised. We asked him to strip, sand and restain the hardwood floor in our hall. The quality of his work was outstanding, he has managed to reveal the original woodgrain in the floor and it looks better than it ever has.',
-      'A true craftsman.',
-    ],
+    about: 'Returning customer',
+    by: 'FionaK-194',
+    date: '2026-05-25',
+    text: 'We’ve been customers of David previously. Never disappointed. Excellent, well-priced, prompt and friendly service. We’ve been really pleased with everything he’s polished for us.',
   },
   {
-    title: 'Water Damage to Dining Room Table and Sideboard',
-    about: 'Water-damaged table and sideboard',
-    by: 'alan123_',
-    text: [
-      'We considered the water damage to our dining room table and sideboard to be beyond repair. However, we contacted David and Bev via their website and, as a result, we felt confident that the situation could be rectified.',
-      'The work carried out by David was absolutely outstanding and we would have no hesitation in recommending him unreservedly.',
-    ],
+    about: 'Beech dining chairs',
+    by: 'NikiB-56',
+    date: '2026-05-31',
+    text: 'David repaired some beech dining chairs we have which just kept falling apart. David has repaired, cleaned and polished them and they look absolutely amazing- I am just so happy with them! The table will be next!',
   },
 ];

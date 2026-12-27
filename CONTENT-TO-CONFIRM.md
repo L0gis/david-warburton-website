@@ -27,7 +27,7 @@ Business facts, project stories and photos come from David's current website, dw
 - Furniture comes first among the services.
 - The church doors lead the home page. The "after" photo was straightened to line up with the "before" photo; its colours were not changed.
 - 16 of the 33 projects on the current site are included. The others had weaker or no before-and-after pairs, or were items for sale.
-- The five reviews were picked for Lewis. Four are shortened by leaving out whole sentences.
+- The five reviews are from David's Yell page, dated May to November 2026. Three are shortened by leaving out whole sentences. The short "about" line under each is ours.
 - Left out: items for sale with 2015 prices, separate pages for each town, the "factor of 12" sun protection claim, useful links, and the old logo.
 - There is no contact form yet, because a form needs a hosting choice first.
 
