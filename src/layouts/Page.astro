@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import share from '../assets/hero-after.jpg';
+import { site, tel } from '../data/site';
+import { services, servicePath } from '../data/services';
+import { business, crumbs } from '../data/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Trail after Home, as [name, path]. */
+  trail?: [string, string][];
+  schema?: object[];
+}
+const { title, description, trail = [], schema = [] } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const og = await getImage({ src: share, format: 'jpg', width: 710 });
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [business, ...(trail.length ? [crumbs([['Home', '/'], ...trail])] : []), ...schema],
+};
+const nav: [string, string][] = [
+  ['Services', '/services/'], ['Projects', '/projects/'], ['Reviews', '/reviews/'],
+  ['Questions', '/questions/'], ['Contact', '/contact-us/'],
+];
+const a = site.address;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#3d120b" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, site.url).href} />
+    {!site.live && <meta name="robots" content="noindex" />}
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {!site.live && <div class="draft">Draft for review. Not the live site.</div>}
+    <header class="top">
+      <a class="brand" href="/">David Warburton <span>French polisher</span></a>
+      <nav aria-label="Main">
+        {nav.map(([name, href]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{name}</a>)}
+      </nav>
+      <a class="ring" href={tel(site.mobile)}>{site.mobile}</a>
+    </header>
+    <main id="main">
+      {trail.length > 1 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          {trail.slice(0, -1).map(([name, href]) => <a href={href}>{name}</a>)} <span aria-hidden="true">/</span> {trail.at(-1)![0]}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="band">
+      <div class="foot">
+        <address>
+          <strong>{site.legalName}</strong><br />
+          {a.street}<br />{a.locality}, {a.region} {a.postcode}<br />
+          <a href={tel(site.phone)}>{site.phone}</a><br />
+          <a href={tel(site.mobile)}>{site.mobile}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+        <ul>{services.map((s) => <li><a href={servicePath(s)}>{s.name}</a></li>)}</ul>
+        <ul>
+          <li><a href={site.facebook}>Facebook</a></li>
+          <li><a href={site.instagram}>Instagram</a></li>
+          <li><a href={site.yell}>Reviews on Yell</a></li>
+        </ul>
+      </div>
+      <p class="legal">{site.legalName} is registered in England and Wales, company number {site.companyNumber}.</p>
+    </footer>
+  </body>
+</html>

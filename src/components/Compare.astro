@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import before from '../assets/hero-before.jpg';
+import after from '../assets/hero-after.jpg';
+const common = { widths: [420, 710], sizes: '(min-width: 900px) 46vw, 100vw', quality: 80, loading: 'eager' as const };
+---
+<figure class="compare">
+  <div class="frame">
+    <Image src={after} alt="Arched church doors restored to clean golden pine" fetchpriority="high" {...common} />
+    <Image src={before} alt="The same doors before, with dark peeling varnish" class="old" {...common} />
+    <input id="compare" type="range" min="0" max="100" value="50" aria-label="Slide between before and after" />
+    <span class="handle" aria-hidden="true"></span>
+    <span class="tag l" aria-hidden="true">Before</span>
+    <span class="tag r" aria-hidden="true">After</span>
+  </div>
+</figure>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#compare')!;
+  const frame = input.parentElement!;
+  const set = () => frame.style.setProperty('--x', input.value + '%');
+  input.addEventListener('input', set);
+  set();
+</script>

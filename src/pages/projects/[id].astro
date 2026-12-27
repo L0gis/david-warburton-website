@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Page from '../../layouts/Page.astro';
+import Call from '../../components/Call.astro';
+import { services, servicePath } from '../../data/services';
+export const getStaticPaths = async () =>
+  (await getCollection('projects')).map((project) => ({ params: { id: project.id }, props: { project } }));
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const service = services.find((s) => s.group === d.group)!;
+const img = { widths: [420, 720, 1100], sizes: '(min-width: 1240px) 600px, 50vw' };
+---
+<Page title={`${d.title}, before and after | David Warburton`} description={`${d.summary}. Restored by David Warburton, French polisher, Macclesfield.`} trail={[['Projects', '/projects/'], [d.title, `/projects/${project.id}/`]]}>
+  <article class="band">
+    <div class="intro"><h1>{d.title}</h1><p class="lead">{d.summary}</p></div>
+    <div class="shots big">
+      <figure><Image src={d.before} alt={d.beforeAlt} {...img} loading="eager" /><figcaption>Before</figcaption></figure>
+      <figure><Image src={d.after} alt={d.afterAlt} {...img} loading="eager" /><figcaption>After</figcaption></figure>
+    </div>
+    <div class="two story">
+      <p>Completed around {d.year}<br /><a href={servicePath(service)}>More about {service.name.toLowerCase()}</a></p>
+      <div><Content /></div>
+    </div>
+  </article>
+  <Call heading="Have something like this?" />
+</Page>

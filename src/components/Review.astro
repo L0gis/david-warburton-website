@@ -1,0 +1,8 @@
+---
+interface Props { review: { about: string; by: string; text: string[] } }
+const { review } = Astro.props;
+---
+<figure class="review">
+  <blockquote>{review.text.map((t) => <p>{t}</p>)}</blockquote>
+  <figcaption><strong>{review.by}</strong><br />{review.about}</figcaption>
+</figure>

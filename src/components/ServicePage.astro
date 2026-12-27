@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Pair from './Pair.astro';
+import Call from './Call.astro';
+import { services, servicePath } from '../data/services';
+import { businessId } from '../data/schema';
+import { site } from '../data/site';
+interface Props { slug: string }
+const s = services.find((x) => x.slug === Astro.props.slug)!;
+const path = servicePath(s);
+const related = (await getCollection('projects', (p) => p.data.group === s.group))
+  .sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const schema = [{
+  '@type': 'Service', name: s.title, description: s.lead, url: new URL(path, site.url).href,
+  provider: { '@id': businessId }, areaServed: { '@type': 'Place', name: 'Cheshire' },
+}];
+---
+<Page title={`${s.title} in Macclesfield | David Warburton`} description={s.lead} trail={[['Services', '/services/'], [s.name, path]]} {schema}>
+  <section class="band">
+    <div class="intro"><h1>{s.title}</h1><p class="lead">{s.lead}</p></div>
+    <div class="parts">
+      {s.body.map((b) => (
+        <section class="two">
+          <h2>{b.heading}</h2>
+          <div>{b.text.map((t) => <p>{t}</p>)}{b.list && <ul>{b.list.map((l) => <li>{l}</li>)}</ul>}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="band linen">
+      <h2>{s.name} David has restored</h2>
+      <div class="pairs">{related.map((p) => <Pair project={p} />)}</div>
+    </section>
+  )}
+  <Call />
+</Page>

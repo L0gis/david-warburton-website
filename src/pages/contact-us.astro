@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import { site, tel } from '../data/site';
+const a = site.address;
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`Church Farm, Marton, ${a.locality}, ${a.postcode}`);
+---
+<Page title="Contact David Warburton | French polisher, Macclesfield" description={`Call David Warburton on ${site.mobile} or ${site.phone}, or email ${site.email}. Workshop at Church Farm, Marton, Macclesfield ${a.postcode}.`} trail={[['Contact', '/contact-us/']]}>
+  <section class="band">
+    <div class="two">
+      <div>
+        <h1>Contact David</h1>
+        <p class="lead">Calling is quickest. If you email, say what the piece or room is, what is wrong with it and where you are, and attach a few photos.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Mobile</dt><dd><a href={tel(site.mobile)}>{site.mobile}</a></dd></div>
+        <div><dt>Workshop phone</dt><dd><a href={tel(site.phone)}>{site.phone}</a></dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Workshop</dt><dd>{a.street}, {a.locality}, {a.region} <span class="nowrap">{a.postcode}</span><br /><a href={map}>Open in Google Maps</a></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="band linen" id="area">
+    <div class="two">
+      <h2>Area covered</h2>
+      <div><p class="lead">David works across Cheshire and nearby towns, and further afield when a job needs it.</p>
+      <ul class="towns">{site.areas.map((t) => <li>{t}</li>)}</ul></div>
+    </div>
+  </section>
+</Page>

@@ -1,0 +1,16 @@
+---
+import Page from '../../layouts/Page.astro';
+import Call from '../../components/Call.astro';
+import { services, servicePath } from '../../data/services';
+---
+<Page title="Services | David Warburton French Polishing" description="Furniture, floors, staircases, exterior doors and windows, and maintenance visits, by French polisher David Warburton in Macclesfield and Cheshire." trail={[['Services', '/services/']]}>
+  <section class="band">
+    <div class="two">
+      <div><h1>Services</h1><p class="lead">David works on homes, businesses, churches and listed buildings, on site or at his workshop.</p></div>
+      <ul class="rows">
+        {services.map((s) => <li><a href={servicePath(s)}><h2>{s.name}</h2><p>{s.short}</p></a></li>)}
+      </ul>
+    </div>
+  </section>
+  <Call />
+</Page>

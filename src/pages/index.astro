@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Compare from '../components/Compare.astro';
+import Pair from '../components/Pair.astro';
+import Review from '../components/Review.astro';
+import Call from '../components/Call.astro';
+import { site, tel } from '../data/site';
+import { services, servicePath } from '../data/services';
+import { reviews } from '../data/reviews';
+const pick = ['gentlemans-dressing-table', 'priory-drawers', 'staircase-and-floors', 'garden-furniture'];
+const all = await getCollection('projects');
+const projects = pick.map((id) => all.find((p) => p.id === id)!);
+---
+<Page title="French polisher in Macclesfield, Cheshire | David Warburton" description={site.summary}>
+  <section class="hero">
+    <div class="words">
+      <h1>French polishing and wood restoration in Macclesfield and Cheshire</h1>
+      <p class="lead">David Warburton has over 30 years’ experience bringing worn furniture, floors, staircases and doors back to life, at your home or in his workshop.</p>
+      <p class="actions">
+        <a class="btn" href={tel(site.mobile)}>Call {site.mobile}</a>
+        <a class="btn quiet" href="/projects/">See his work</a>
+      </p>
+      <p class="aside">Shown here: church doors over 100 years old, <a href="/projects/church-doors/">stripped and refinished by David</a>. Drag to compare.</p>
+    </div>
+    <Compare />
+  </section>
+
+  <section class="band">
+    <div class="two">
+      <div><h2>What David does</h2><p>Traditional French polishing and modern wood finishes, on antique and new wood.</p></div>
+      <ul class="rows">
+        {services.map((s) => <li><a href={servicePath(s)}><h3>{s.name}</h3><p>{s.short}</p></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band linen">
+    <h2>Before and after</h2>
+    <div class="pairs">{projects.map((p) => <Pair project={p} />)}</div>
+    <p class="more"><a href="/projects/">See all {all.length} projects</a></p>
+  </section>
+
+  <section class="band">
+    <div class="two">
+      <h2>What customers say</h2>
+      <div><Review review={reviews[0]} /><p class="more"><a href="/reviews/">Read more reviews</a></p></div>
+    </div>
+  </section>
+
+  <section class="band linen">
+    <div class="two">
+      <h2>Working with David</h2>
+      <div>
+        <p class="lead">He talks each job through with you first, with advice on colours, techniques and finishes, because every job is different.</p>
+        <p>He works alongside other trades when a project needs it, and takes on jobs of any size. {site.legalName} is fully insured, with public liability cover up to £1,000,000.</p>
+        <p>Based in Marton, he covers {site.areas.slice(0, 1)}, {site.areas.slice(1, 10).join(', ')} and <a href="/contact-us/#area">the rest of Cheshire</a>.</p>
+      </div>
+    </div>
+  </section>
+  <Call />
+</Page>
