@@ -30,6 +30,10 @@ Projects are sorted by `order`, lowest first. Photos are resized automatically.
 
 See [IONOS.md](IONOS.md). `npm run build` also writes `.htaccess`, with the redirects from `src/data/redirects.ts`. The enquiry form is handled by `public/enquiry.php`, which needs PHP 8.1 or newer.
 
+## GitHub Pages preview
+
+`npm run build:github` rebuilds the preview in `docs/`, which GitHub Pages serves. Run it and commit `docs/` after each content change. Do not edit files in `docs/` by hand. Delete the folder once the site is on IONOS.
+
 ## Before launch
 
 See [CONTENT-TO-CONFIRM.md](CONTENT-TO-CONFIRM.md).

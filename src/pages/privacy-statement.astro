@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import { site } from '../data/site';
+import { site, formEndpoint } from '../data/site';
 const a = site.address;
 ---
 <Page title="Privacy | David Warburton French Polishing" description={`How ${site.legalName} uses the details you send when you get in touch.`} trail={[['Privacy', '/privacy-statement/']]}>
@@ -9,7 +9,7 @@ const a = site.address;
     <div class="parts">
       <section class="two"><h2>What this website collects</h2>
         <div><p>This website sets no cookies and does not track you.</p>
-        {site.formEndpoint
+        {formEndpoint
           ? <p>The enquiry form emails what you type, and any photos you add, to David. The website keeps no copy. Location details are normally removed from photos before they are sent.</p>
           : <p>The enquiry form writes an email in your own email app. Nothing reaches David until you send it.</p>}
         <p>Links to Yell, Facebook, Instagram and Google Maps take you to sites with their own privacy policies.</p></div></section>
